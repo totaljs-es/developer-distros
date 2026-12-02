@@ -9,8 +9,7 @@ It is made to run in a **virtual machine**, which is the easiest way to have it,
 
 ## What you need
 
-- An **amd64** machine (Intel or AMD) or an **arm64** one (ARM), virtual or a computer. On a Mac with Apple Silicon, use the arm64 ISO of Ubuntu in UTM, Parallels or VMware Fusion, or the
-  ready-made images of [TotalVM](https://totalvm.totaljs.es).
+- An **amd64** machine (Intel or AMD) or an **arm64** one (ARM), virtual or a computer. On a Mac with Apple Silicon, use the arm64 ISO of Ubuntu in UTM, Parallels or VMware Fusion.
 - 4 GB of memory (8 GB or more is better with the desktop), 2 processor cores or more, and 30 GB of disk.
 - **An internet connection during the installation, in a virtual machine as well as on a computer.** The installer downloads Total.js Developer
   while it installs. A virtual machine gets it from its host with the usual network of the program (NAT or bridge); a computer needs a cable or Wi-Fi that the

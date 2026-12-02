@@ -39,12 +39,11 @@ Arch Linux has no official ISO for ARM. The ARM edition uses **Arch Linux ARM** 
    curl -fsSL https://totaljs-es.github.io/developer-distros/repo/arch/install-arm.sh | bash
    ```
 
-3. It asks for the edition (desktop or server), the keyboard layout and the time zone (type `list` to see them), the disk (**it erases it**), the name of the machine, your user and your password; it downloads and checks the root filesystem of Arch Linux ARM, trusts the key of the repository of Total.js (it checks the fingerprint) and installs the server edition.
+3. It asks for the edition (desktop or server), the keyboard layout and the time zone (type `list` to see them), the disk (**it erases it**), the name of the machine, your user and your password; it downloads and checks the root filesystem of Arch Linux ARM, trusts the key of the repository of Total.js (it checks the fingerprint) and installs the edition that you chose.
 4. Take out the ISO and restart. Log in with your user.
 
 The root account is locked, the user `alarm` of Arch Linux ARM is removed, and your user can use `sudo`.
 
 ## Notes
 
-- It is a **testing** edition: the packages are the same as in Ubuntu and pass their tests in a container of Arch, but the installation with `archinstall` is the least tested part.
 - Based on Arch Linux. It is not an official Arch release. Arch Linux and the Arch logo are trademarks of their owners.

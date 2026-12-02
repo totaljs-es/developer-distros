@@ -141,11 +141,9 @@ totaljs-conky hidden      # no widget
 
 The one that you choose is kept for the next sessions. The profiles are in `~/.config/conky`: edit them or add your own, with the name `<profile>.conf`.
 
-Wallpapers: there are twelve and a different one is chosen on each start. `totaljs-wallpaper pin` keeps the current one, `totaljs-wallpaper shuffle` goes back to
+Wallpapers: there are twelve and a different one is chosen on each start. `totaljs-wallpaper pin` keeps the current one, `totaljs-wallpaper shuffle` goes back to a random one.
 
-**Your own wallpaper:** *Preferences → Wallpaper → Choose wallpaper...* opens a grid with the twelve of the pack and your own, and what you pick is applied and kept for the next sessions. *Add an image...* copies a picture of yours to `~/Pictures/Wallpapers` (you can also drop images there), and `totaljs-wallpaper set FILE` does the same from the terminal.
-a random one. The look of windows and applications is changed with *Preferences → Appearance*
-(in the menu of the desktop).
+**Your own wallpaper:** *Preferences → Wallpaper → Choose wallpaper...* opens a grid with the twelve of the pack and your own, and what you pick is applied and kept for the next sessions. *Add an image...* copies a picture of yours to `~/Pictures/Wallpapers` (you can also drop images there), and `totaljs-wallpaper set FILE` does the same from the terminal. The look of windows and applications is changed with *Preferences → Appearance* (in the menu of the desktop).
 
 The configuration of each person is in `~/.config` (`openbox`, `tint2`, `rofi`...). It is copied from `/etc/skel` when the person is created, and is yours to change.
 
@@ -170,5 +168,6 @@ The firewall `ufw` is installed and **not enabled**. To enable it keeping SSH an
 Total.js Developer is a set of packages. It is updated with the rest of the system:
 
 ```bash
-sudo apt update && sudo apt upgrade
+sudo apt update && sudo apt upgrade     # Ubuntu
+sudo pacman -Syu                        # Arch
 ```
