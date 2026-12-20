@@ -127,6 +127,7 @@ rm /www/flow/docker-compose.yml
 /usr/lib/totaljs-developer/seed-www
 grep -q '^# edited$' /www/proxy/docker-compose.yml
 test -f /www/flow/docker-compose.yml
+grep -qx "TOTALJS_GID=$(getent group totaljs-developer | cut -d: -f3)" /www/code/.env   # the group of Code
 
 echo "==> the local domain"
 test -f /etc/totaljs-developer/dns.conf

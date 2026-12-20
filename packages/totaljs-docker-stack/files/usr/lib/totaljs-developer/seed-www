@@ -1,9 +1,9 @@
 #!/bin/sh
 # Puts the Compose files of the services in /www, which belongs to the group of the people who develop on this system.
 #
-# It copies what is missing and never overwrites what is there: /www is the place of the person (the projects, the Compose files that
-# they edit), and a new version of the package must not change it. A file that was deleted on purpose comes back, though: to start from
-# the original again is to delete it and run this script.
+# It copies what is missing and never overwrites what the person changed: /www is the place of the person (the projects, the Compose files
+# that they edit). A file that is still as an earlier version of the package left it (its sum is in the list below) is brought up to date.
+# A file that was deleted on purpose comes back, though: to start from the original again is to delete it and run this script.
 set -eu
 
 SOURCE=/usr/share/totaljs-developer/stack
@@ -19,8 +19,19 @@ for dir in /www /www/proxy /www/proxy/data /www/proxy/data/vhost.d /www/proxy/da
     chmod 2775 "${dir}" 2>/dev/null || true
 done
 
+# The sums of the files as earlier versions of the package left them (1.0.0): one of these files that nobody changed is replaced
+PREVIOUS='
+code/docker-compose.yml 6a8902f4333d3d067c92c2c519e1149261375ed6850fa04e55e351632dfd8f8b
+services/postgres/docker-compose.yml d22692c740ffe36fe75e99c89733794b4f7dfb426ba0be26d15cfa62920cd820
+services/postgres/servers.json 9ec0967d9ff192e4b3b7f3270b8c2d7c358c16a0c098d4752da28d3db64f00c8
+'
+
 (cd "${SOURCE}" && find . -type f | sort) | while read -r file; do
     target="/www/${file#./}"
+    if [ -e "${target}" ] && [ -f "${target}" ] && \
+       printf '%s' "${PREVIOUS}" | grep -qx "${file#./} $(sha256sum "${target}" | cut -d' ' -f1)"; then
+        rm -f "${target}"
+    fi
     if [ ! -e "${target}" ]; then
         cp "${SOURCE}/${file}" "${target}"
         chgrp "${GROUP}" "${target}" 2>/dev/null || true
@@ -35,4 +46,12 @@ if [ ! -e "${ENV}" ]; then
     (umask 027; printf 'PGADMIN_PASSWORD=%s\n' "${PASSWORD}" > "${ENV}")
     chgrp "${GROUP}" "${ENV}" 2>/dev/null || true
     chmod 0640 "${ENV}" 2>/dev/null || true
+fi
+
+# The id of the group, for Code: it runs with this group so that what it creates in /www/www belongs to the developers
+ENV=/www/code/.env
+if [ ! -e "${ENV}" ]; then
+    printf 'TOTALJS_GID=%s\n' "$(getent group "${GROUP}" | cut -d: -f3)" > "${ENV}"
+    chgrp "${GROUP}" "${ENV}" 2>/dev/null || true
+    chmod 0664 "${ENV}" 2>/dev/null || true
 fi

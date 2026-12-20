@@ -7,7 +7,8 @@
       "Port": 5432,
       "Username": "totaljs",
       "MaintenanceDB": "postgres",
-      "SSLMode": "prefer"
+      "SSLMode": "prefer",
+      "PassFile": "pgpass"
     }
   }
 }

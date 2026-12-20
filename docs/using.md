@@ -16,8 +16,9 @@ The first time the system starts, Code, Flow, PostgreSQL and pgAdmin download th
 
 ## Your projects
 
-Your projects are in **`/www/www`**, one folder each. Create them in Code: each one gets its own address, `<project>.totaljs.developer`, and the
-proxy serves it. The folders `/www/proxy`, `/www/code`, `/www/flow` and `/www/services` hold the configuration of the services themselves.
+Your projects are in **`/www/www`**, one folder each. Create them in Code: each one gets its own address, `https://<project>.totaljs.developer`, and the
+proxy serves it. What Code creates there belongs to the group `totaljs-developer` and the people of the group can change it, from Code or from the
+terminal and your editor. The folders `/www/proxy`, `/www/code`, `/www/flow` and `/www/services` hold the configuration of the services themselves.
 
 `/www` belongs to the group `totaljs-developer`. The first user that you create in the installer is in it, and in the group `docker`. To add another person:
 
@@ -50,8 +51,13 @@ PostgreSQL runs in a container that is **not published** outside the computer: o
 postgres://totaljs@postgres:5432/postgres
 ```
 
-pgAdmin is already connected to it. Its user is `admin@totaljs.developer`, and its password is made when the system is installed, different on each
-computer. It is in `/www/services/postgres/.env`, which only the people of the group `totaljs-developer` can read.
+pgAdmin already knows it and connects without asking for a password. pgAdmin itself asks to sign in, because other computers of the network can
+open it: its user is `admin@totaljs.developer`, and its password is made when the system is installed, different on each computer. It is in
+`/www/services/postgres/.env`, which only the people of the group `totaljs-developer` can read:
+
+```bash
+cat /www/services/postgres/.env
+```
 
 To change the version of PostgreSQL or to publish its port, edit `/www/services/postgres/docker-compose.yml` and run
 `sudo systemctl restart totaljs-postgres`.

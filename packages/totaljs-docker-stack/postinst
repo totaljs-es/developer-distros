@@ -16,6 +16,10 @@ done
 # On a system that is already running (not one that is being installed), start the services now: they download their images in the background
 if [ -d /run/systemd/system ]; then
   systemctl start --no-block totaljs-proxy.service totaljs-code.service totaljs-flow.service totaljs-postgres.service >/dev/null 2>&1 || true
+  # From 1.0.0, Code (its group and https addresses) and pgAdmin (sign-in) changed their Compose files: the running ones take them now
+  if [ -n "${2:-}" ] && dpkg --compare-versions "$2" lt 1.0.1-1; then
+    systemctl try-restart --no-block totaljs-code.service totaljs-postgres.service >/dev/null 2>&1 || true
+  fi
 fi
 
 exit 0
