@@ -195,10 +195,12 @@ def install_profile(source, output, base, architecture, edition, repository):
     brand = output / 'branding/totaljs/branding.desc'
     branding = json.loads(brand.read_text())
     branding['strings']['productName'] = 'Total.js Developer'
+    # The names of the editions, as the releases call them ("Ubuntu LTS Edition 1.0.0", "Arch Linux Edition 1.0.0").
+    line = {'ubuntu': 'LTS Edition', 'arch': 'Arch Linux Edition'}[base]
     branding['strings'].update({
-        'version': 'Experimental', 'shortVersion': 'Experimental',
+        'version': line, 'shortVersion': line,
         'versionedName': f'Total.js Developer ({base.title()}, {architecture})',
-        'shortVersionedName': 'Total.js Developer (Experimental)',
+        'shortVersionedName': 'Total.js Developer',
     })
     write_json(brand, branding)
     welcome = json.loads((modules / 'welcome.conf').read_text())

@@ -15,6 +15,16 @@
       "URL": "https://totaljs.developer",
       "Locked": false,
       "StartPage": "homepage"
+    },
+    "OverrideFirstRunPage": "",
+    "UserMessaging": {
+      "SkipOnboarding": true
+    },
+    "Preferences": {
+      "browser.fixup.domainsuffixwhitelist.developer": {
+        "Value": true,
+        "Status": "default"
+      }
     }
   }
 }

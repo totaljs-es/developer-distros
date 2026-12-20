@@ -92,7 +92,7 @@ def preflight(config, storage):
     for variable in Path('/sys/firmware/efi/efivars').glob('SecureBoot-*'):
         data = variable.read_bytes()
         if len(data) > 4 and data[4] == 1:
-            raise ValueError('This experimental boot chain has not been signed for Secure Boot')
+            raise ValueError('This boot chain has not been signed for Secure Boot')
     for tool in ['gpg', 'gpgv', 'chroot', 'mount', 'findmnt',
                  'debootstrap' if base == 'ubuntu' else 'pacstrap']:
         if not shutil.which(tool):
@@ -103,10 +103,10 @@ def preflight(config, storage):
     partitions = storage.value('partitions') or []
     roots = [part for part in partitions if part.get('mountPoint') == '/']
     if partitions and (len(roots) != 1 or roots[0].get('fs', '').lower() != 'ext4'):
-        raise ValueError('This experimental installer requires an ext4 root filesystem')
+        raise ValueError('This installer requires an ext4 root filesystem')
     if any(part.get('luksMapperName') or (part.get('fsName') or '').lower().startswith('luks')
            for part in partitions):
-        raise ValueError('Encrypted installations are not supported by this experimental profile yet')
+        raise ValueError('Encrypted installations are not supported yet')
     # Verify signed metadata before the partition job changes a disk.
     key = repository_key(repository)
     with tempfile.TemporaryDirectory(prefix='totaljs-metadata-') as directory:
@@ -159,7 +159,7 @@ def bootstrap(config, root, edition, firmware, run_command=command):
     filesystem = run_command(['findmnt', '-n', '-o', 'FSTYPE,SOURCE', '--target', str(root)],
                              capture_output=True, text=True).stdout.strip().split()
     if len(filesystem) != 2 or filesystem[0] != 'ext4' or filesystem[1].startswith('/dev/mapper/'):
-        raise ValueError('The experimental target must be an unencrypted ext4 root without LVM')
+        raise ValueError('The target must be an unencrypted ext4 root without LVM')
     key = repository_key(repository)
 
     def inside(*args):
