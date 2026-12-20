@@ -220,6 +220,8 @@ def bootstrap(config, root, edition, firmware, run_command=command):
                     '\n[totaljs-developer]\nSigLevel = Required DatabaseRequired\n'
                     f'Server = {repository}/arch/$arch\n')
         inside('pacman', '-Syu', '--noconfirm', 'totaljs-developer-release', 'totaljs-developer-' + edition)
+        # The release package added the source of the TotalDesktop apps: download its database too.
+        inside('pacman', '-Sy', '--noconfirm')
         keyfile.unlink()
 
 

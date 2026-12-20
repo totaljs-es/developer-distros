@@ -49,7 +49,7 @@ grep '^Theme=totaljs$' /etc/plymouth/plymouthd.conf >/dev/null
 if [ -f /etc/mkinitcpio.conf ]; then grep -E '^HOOKS=.*plymouth' /etc/mkinitcpio.conf >/dev/null; fi
 
 echo "==> the tools of a developer"
-for c in git curl jq tmux psql sqlite3 git-lfs gh rg fd fzf bat http nvim; do command -v "${c}" >/dev/null || { echo "missing: ${c}" >&2; exit 1; }; done
+for c in git curl jq tmux psql sqlite3 git-lfs gh rg fd fzf bat http nvim hostname; do command -v "${c}" >/dev/null || { echo "missing: ${c}" >&2; exit 1; }; done
 test "$(sysctl -n fs.inotify.max_user_watches 2>/dev/null || echo 524288)" -ge 8192
 grep -q '^fs.inotify.max_user_watches = 524288$' /etc/sysctl.d/90-totaljs-developer.conf
 

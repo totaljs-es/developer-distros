@@ -1,5 +1,5 @@
 Package: totaljs-developer-server
-Version: 1.0.0-1
+Version: 1.0.0-2
 Architecture: all
 Maintainer: Total.js <repository@totaljs.com>
 Section: metapackages
@@ -7,7 +7,7 @@ Priority: optional
 Depends: totaljs-developer-release (>= 1.0.9), totaljs-node (>= 1.0.0), totaljs-brand (>= 1.0.0), totaljs-docker-stack (>= 1.0.0), totaljs-dns (>= 1.0.0), totaljs-center (>= 1.0.0), totaljs-fetch (>= 1.0.0), totaljs-fnm (>= 1.0.0), totaljs-services (>= 1.0.0), totaljs-https (>= 1.0.0),
  ca-certificates, curl, wget, gnupg, git, unzip, zip, zstd, xz-utils,
  build-essential, pkg-config, python3-minimal,
- htop, nano, vim, less, tree, jq, tmux, sudo,
+ htop, nano, vim, less, tree, jq, tmux, sudo, hostname,
  openssh-server, ufw, fail2ban, software-properties-common,
  postgresql-client, sqlite3, git-lfs, gh, ripgrep, fd-find, fzf, bat, httpie, neovim
 Homepage: https://www.totaljs.com

@@ -29,7 +29,7 @@ install -m 0644 /repo/totaljs-developer.gpg /usr/share/keyrings/totaljs-test.gpg
 echo "deb [signed-by=/usr/share/keyrings/totaljs-test.gpg] file:///repo/ubuntu ${CODENAME} main" > /etc/apt/sources.list.d/totaljs-test.list
 apt-get update -qq
 POLICY="$(apt-cache policy totaljs-developer-server)"
-case "${POLICY}" in *'Candidate: 1.0.0-1'*) ;; *) echo "${POLICY}" >&2; echo 'totaljs-developer-server 1.0.0-1 is not the candidate' >&2; exit 1 ;; esac
+case "${POLICY}" in *'Candidate: 1.0.0-2'*) ;; *) echo "${POLICY}" >&2; echo 'totaljs-developer-server 1.0.0-2 is not the candidate' >&2; exit 1 ;; esac
 
 # Two steps, as the installer does them: first the packages that configure the sources of apt (ours and Docker's), then, with the lists
 # updated, the layer. Docker Engine comes from the repository of Docker, which apt has to know about before it resolves the layer.
@@ -62,7 +62,7 @@ test "$(cat /var/lib/totaljs-developer/first-user)" = "${FIRST}"
 test -f /usr/lib/systemd/system/totaljs-developer-first-user.service
 
 echo "==> the tools and the source that the release package wrote"
-for tool in git curl jq tmux ufw fail2ban-client sshd; do command -v "${tool}" >/dev/null || [ -x "/usr/sbin/${tool}" ] || { echo "missing ${tool}" >&2; exit 1; }; done
+for tool in git curl jq tmux ufw fail2ban-client sshd hostname; do command -v "${tool}" >/dev/null || [ -x "/usr/sbin/${tool}" ] || { echo "missing ${tool}" >&2; exit 1; }; done
 grep -q "Suites: ${CODENAME}" /etc/apt/sources.list.d/totaljs-developer.sources || { cat /etc/apt/sources.list.d/totaljs-developer.sources >&2; exit 1; }
 
 echo "==> the tools of a developer, the manager of versions of Node.js, the limits of the watchers"
