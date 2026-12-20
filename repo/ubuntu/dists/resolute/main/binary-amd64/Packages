@@ -5,7 +5,7 @@ Maintainer: Total.js <repository@totaljs.com>
 Installed-Size: 20
 Filename: pool/main/t/totaljs-developer-release/totaljs-developer-release_1.0.10-1_all.deb
 Size: 2418
-SHA256: 82336e4f49317178f37f4a85585b289135875b6ff10ec749253cc3d4b6f39ec7
+SHA256: 1cf4e90a354f5f9c6edb683414c060c4dcd3dda0d4481f9dc7435a4033e4f8b8
 Section: utils
 Priority: optional
 Homepage: https://totalvm.totaljs.es
@@ -19,7 +19,7 @@ Maintainer: Total.js <repository@totaljs.com>
 Installed-Size: 12
 Filename: pool/main/t/totaljs-desktop/totaljs-desktop_1.0.5-1_all.deb
 Size: 7702
-SHA256: d98f26bfdc9b8321de28001e028c06f464c149e9aff656baceb7b23e68db8b69
+SHA256: ed61d43bb604645a00ead0b90dfd0bb9efc48f613820947b92784ecabe438c35
 Section: utils
 Priority: optional
 Depends: openbox
@@ -41,8 +41,8 @@ Description: The identity of the Total.js Developer Distros: boot splash
  and asks the kernel for a quiet, graphical boot.
 Installed-Size: 388
 Filename: pool/main/t/totaljs-brand/totaljs-brand_1.0.0-1_all.deb
-Size: 346456
-SHA256: 115d8582f2a16d3a11e4566da492f6c0db7e7dc2cdd111dcc2cc8f62d528b8f9
+Size: 346450
+SHA256: 9810921f386bf1a897ac8ab9bf709ca2fa3b2febe1df33ecccfcfeaa0ded2e17
 
 Package: totaljs-center
 Version: 1.0.0-2
@@ -60,8 +60,8 @@ Description: Total.js Center, the front door of the Total.js Developer Distros
  any special group and only reads the state of the services.
 Installed-Size: 208
 Filename: pool/main/t/totaljs-center/totaljs-center_1.0.0-2_all.deb
-Size: 171034
-SHA256: 0a35709949211f76a98c075e5099a216d61b648985b24deae310064d9cb9ee17
+Size: 171036
+SHA256: f056d1a01b4d607d00e6f7dc19b1e61d06554541b9a109824b7dfe5a08a789df
 
 Package: totaljs-chrome-source
 Version: 1.0.0-1
@@ -78,8 +78,8 @@ Description: The repository of Google for Chrome, for the Total.js Developer Dis
  (fingerprint EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796).
 Installed-Size: 24
 Filename: pool/main/t/totaljs-chrome-source/totaljs-chrome-source_1.0.0-1_all.deb
-Size: 16362
-SHA256: fcb73eb09f5d1610de5be4644600e43a1ed3f2862ac6f8eacaabca0119aff8b8
+Size: 16360
+SHA256: 21a37904d99e4465cdc4d11ca2bdddb12b41a6533ba687480a94c875e0732d91
 
 Package: totaljs-conky
 Version: 1.0.0-1
@@ -96,8 +96,8 @@ Description: The desktop widget of Total.js Developer
  starts the one that the person chose.
 Installed-Size: 32
 Filename: pool/main/t/totaljs-conky/totaljs-conky_1.0.0-1_all.deb
-Size: 6372
-SHA256: 24406a1f596a31555f7532ed992fc720c3cb57e22550c5d7fae514f8b61b4a42
+Size: 6368
+SHA256: e0488d53e8b08bb12d47aba98b65af1f6bf5084cd7d0b9cc3225d4edf72ce6da
 
 Package: totaljs-developer-desktop
 Version: 1.0.0-1
@@ -114,11 +114,11 @@ Description: Total.js Developer Distro, desktop edition
  totaljs-mozilla-source and totaljs-chrome-source first, update the lists of apt, and then this one.
 Installed-Size: 0
 Filename: pool/main/t/totaljs-developer-desktop/totaljs-developer-desktop_1.0.0-1_all.deb
-Size: 842
-SHA256: 531033b4c6a5d79d4dbd0b4dfe8637690041a71e5439dc492085e8c557166465
+Size: 840
+SHA256: a719bee259b48baa12c81cf7ba78382250c48353248d414a3c058d634085cd5b
 
 Package: totaljs-developer-server
-Version: 1.0.0-1
+Version: 1.0.0-2
 Architecture: all
 Maintainer: Total.js <repository@totaljs.com>
 Section: metapackages
@@ -126,7 +126,7 @@ Priority: optional
 Depends: totaljs-developer-release (>= 1.0.9), totaljs-node (>= 1.0.0), totaljs-brand (>= 1.0.0), totaljs-docker-stack (>= 1.0.0), totaljs-dns (>= 1.0.0), totaljs-center (>= 1.0.0), totaljs-fetch (>= 1.0.0), totaljs-fnm (>= 1.0.0), totaljs-services (>= 1.0.0), totaljs-https (>= 1.0.0),
  ca-certificates, curl, wget, gnupg, git, unzip, zip, zstd, xz-utils,
  build-essential, pkg-config, python3-minimal,
- htop, nano, vim, less, tree, jq, tmux, sudo,
+ htop, nano, vim, less, tree, jq, tmux, sudo, hostname,
  openssh-server, ufw, fail2ban, software-properties-common,
  postgresql-client, sqlite3, git-lfs, gh, ripgrep, fd-find, fzf, bat, httpie, neovim
 Homepage: https://www.totaljs.com
@@ -135,9 +135,9 @@ Description: Total.js Developer Distro, server edition
  the usual tools of a developer (the clients of PostgreSQL and SQLite, GitHub CLI, ripgrep, fzf, bat, HTTPie, Neovim), the manager of versions of Node.js, an SSH server, a firewall and fail2ban. This package installs the pieces;
  each one is a package of its own and can be updated alone.
 Installed-Size: 12
-Filename: pool/main/t/totaljs-developer-server/totaljs-developer-server_1.0.0-1_all.deb
-Size: 2908
-SHA256: fa3066b0b6ffc7f0f90f4fd9595e5afd4e73061306e317236a453fe5934c0009
+Filename: pool/main/t/totaljs-developer-server/totaljs-developer-server_1.0.0-2_all.deb
+Size: 2906
+SHA256: a83c54a92db62e9ab2a1f3e17698dafb58bf9d0ab07e72d9243c9977310068b1
 
 Package: totaljs-dns
 Version: 1.0.0-1
@@ -156,8 +156,8 @@ Description: The local domain of the Total.js Developer Distros
  rest of the DNS of the system is not touched.
 Installed-Size: 12
 Filename: pool/main/t/totaljs-dns/totaljs-dns_1.0.0-1_all.deb
-Size: 2132
-SHA256: 2cff7ee61020a7cb6cc173f390c181bc81249b051067cc8298e55616217ab2e6
+Size: 2130
+SHA256: 3ed87bfc27474fabd5c4d98f2f5127e583ecb6c6e8a2131413969ae524733c94
 
 Package: totaljs-docker-source
 Version: 1.0.0-1
@@ -175,7 +175,7 @@ Description: The repository of Docker, for the Total.js Developer Distros
 Installed-Size: 8
 Filename: pool/main/t/totaljs-docker-source/totaljs-docker-source_1.0.0-1_all.deb
 Size: 4218
-SHA256: c99bf02f363ab12a69618b0ecb553191c1b71625ab60081fb3377398ca7a3a8e
+SHA256: a7979d5ca8aa1c866c3b88eb10b4e09609cb95da0763ddcdf6c9e59b18b16580
 
 Package: totaljs-docker-stack
 Version: 1.0.1-1
@@ -195,8 +195,8 @@ Description: Docker and the services of the Total.js Developer Distros
  never overwritten by an update.
 Installed-Size: 44
 Filename: pool/main/t/totaljs-docker-stack/totaljs-docker-stack_1.0.1-1_all.deb
-Size: 5656
-SHA256: fdef89962d05e3c3ba124febbcd1f892d96a10d3580d9c7eadfca7fb50b8687d
+Size: 5654
+SHA256: d45440a259c8953f297d1a52f6de4ce89edd0b63b1d41618652c931a415efbc5
 
 Package: totaljs-fetch
 Version: 1.0.0-1
@@ -213,8 +213,8 @@ Description: The Total.js summary of the system for the terminal
  person, create the file ~/.config/totalfetch/off.
 Installed-Size: 4
 Filename: pool/main/t/totaljs-fetch/totaljs-fetch_1.0.0-1_all.deb
-Size: 2450
-SHA256: 8698d517b46a8467c6231db214370ea7e7d0b3be53e2339841b09374b8ab4c9c
+Size: 2446
+SHA256: c5ebbf4bc7d47325be5d65c237854949307acd1fa6c9b4e4ec2391c4eb523423
 
 Package: totaljs-fnm
 Version: 1.0.0-1
@@ -231,8 +231,8 @@ Description: fnm, the manager of versions of Node.js, for the Total.js Developer
  .nvmrc or an engines field in package.json changes the version by itself when you enter it.
 Installed-Size: 4
 Filename: pool/main/t/totaljs-fnm/totaljs-fnm_1.0.0-1_all.deb
-Size: 2586
-SHA256: 71c789f4b0fad1910769ba172e86dea061075f66bea082790a9e363b7d442829
+Size: 2584
+SHA256: 2f4a0793c49a023d0deaeb99b7eec576252df8cd2091f23f1830257c6bfc2dfd
 
 Package: totaljs-https
 Version: 1.0.0-1
@@ -251,8 +251,8 @@ Description: Trusted HTTPS for totaljs.developer
  The command totaljs-https shows the state and renews the certificate.
 Installed-Size: 16
 Filename: pool/main/t/totaljs-https/totaljs-https_1.0.0-1_all.deb
-Size: 3974
-SHA256: c5145eb545f6cba45da9a1223706952452dad3c9feb1e5e3b9b0584c8dbcbf38
+Size: 3972
+SHA256: bec09a1c49d6f5d9021162ff29508981ac8252a2c0365a97aea75cc9758b4e2d
 
 Package: totaljs-mozilla-source
 Version: 1.0.0-1
@@ -270,7 +270,7 @@ Description: The repository of Mozilla, for the Total.js Developer Distros
 Installed-Size: 12
 Filename: pool/main/t/totaljs-mozilla-source/totaljs-mozilla-source_1.0.0-1_all.deb
 Size: 2438
-SHA256: 08370244a9618d6963eeb77095eb5b5556c58fcbbf32c901d557df810ebf6419
+SHA256: dc78d580bd6632b963d419da90ff0a620ed5fbe7301a046972b749b5f502aa64
 
 Package: totaljs-node
 Version: 1.0.0-1
@@ -286,8 +286,8 @@ Description: Node.js LTS and Total.js for the Total.js Developer Distros
  /usr/local/bin, and installs total4 and total5 as global npm packages.
 Installed-Size: 4
 Filename: pool/main/t/totaljs-node/totaljs-node_1.0.0-1_all.deb
-Size: 2240
-SHA256: bfe46256de931fb5125e5bc147936c2e3e8ce6a7139fdc9748e6c2140e83124e
+Size: 2242
+SHA256: 635d2035d564f68a617a979dd6eae44444966e42c3fb57bc7b7ce9b500503610
 
 Package: totaljs-openbox
 Version: 1.0.2-1
@@ -308,8 +308,8 @@ Description: The Openbox desktop of the Total.js Developer Distros
  the first time that a person is already there, copy it by hand (the package says how in its postinst).
 Installed-Size: 252
 Filename: pool/main/t/totaljs-openbox/totaljs-openbox_1.0.2-1_all.deb
-Size: 23352
-SHA256: e1304d4304927dd4a93e61b631f1fc8f8b43f705876d3f17f3af602da2159822
+Size: 23350
+SHA256: ce434c2f5c0574382323a40c750ab00346b5fa68e63f289b20ad2a03fed43e9a
 
 Package: totaljs-services
 Version: 1.0.0-1
@@ -329,8 +329,8 @@ Description: Optional services for Total.js developers: Redis, Mailpit, MongoDB
  by name (redis, mailpit, mongodb) through the network proxy.
 Installed-Size: 24
 Filename: pool/main/t/totaljs-services/totaljs-services_1.0.0-1_all.deb
-Size: 3292
-SHA256: 94d8f72b08fd0302493a9e45cf2dc1eab32ea650665dd16f6890c0a612828ca2
+Size: 3294
+SHA256: 13ca7d8f626afe91ad8043b8ea813da687db9e5cf10a3332a34935c72a18edd0
 
 Package: totaljs-wallpapers
 Version: 1.0.0-3
@@ -345,6 +345,6 @@ Description: Wallpapers of the Total.js Developer Distros
  They are installed in /usr/share/backgrounds/totaljs.
 Installed-Size: 16864
 Filename: pool/main/t/totaljs-wallpapers/totaljs-wallpapers_1.0.0-3_all.deb
-Size: 16669210
-SHA256: a59e7a50b0ff4e264c3fc3deef684c90ac6f26e62f5314ef4e5c16d0916249c2
+Size: 16669200
+SHA256: 6d85d398ab5ac1b01610b57de9874926a7724421d0fc528e3a482d911d3f88cf
 
