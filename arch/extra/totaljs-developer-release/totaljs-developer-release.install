@@ -8,6 +8,10 @@ post_install() {
   if ! grep -q '^\[totaljs-developer\]' /etc/pacman.conf; then
     printf '\n[totaljs-developer]\nSigLevel = Required DatabaseOptional\nInclude = /etc/pacman.d/totaljs-developer-mirrorlist\n' >> /etc/pacman.conf
   fi
+  # the TotalDesktop apps, signed with the same key (once)
+  if ! grep -q '^\[totaldesktop\]' /etc/pacman.conf; then
+    printf '\n[totaldesktop]\nSigLevel = Required DatabaseOptional\nInclude = /etc/pacman.d/totaldesktop-mirrorlist\n' >> /etc/pacman.conf
+  fi
   # its key, trusted by pacman
   if command -v pacman-key >/dev/null 2>&1; then
     fpr="$(gpg --show-keys --with-colons /usr/share/totaljs-developer/repository-key.gpg 2>/dev/null | awk -F: '$1 == "fpr" { print $10; exit }')"
@@ -21,10 +25,12 @@ post_upgrade() {
 }
 
 post_remove() {
-  if [ -f /etc/pacman.conf ] && grep -q '^\[totaljs-developer\]' /etc/pacman.conf; then
-    tmp="$(mktemp)"
-    awk '/^\[totaljs-developer\]$/ { skip = 1; next } skip && /^\[/ { skip = 0 } !skip { print }' /etc/pacman.conf > "${tmp}"
-    cat "${tmp}" > /etc/pacman.conf
-    rm -f "${tmp}"
-  fi
+  for section in totaljs-developer totaldesktop; do
+    if [ -f /etc/pacman.conf ] && grep -q "^\[${section}\]" /etc/pacman.conf; then
+      tmp="$(mktemp)"
+      awk -v name="[${section}]" '$0 == name { skip = 1; next } skip && /^\[/ { skip = 0 } !skip { print }' /etc/pacman.conf > "${tmp}"
+      cat "${tmp}" > /etc/pacman.conf
+      rm -f "${tmp}"
+    fi
+  done
 }

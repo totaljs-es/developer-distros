@@ -105,3 +105,6 @@ systemd                 systemd
 # the browsers: Firefox and Chromium are in the official repositories of Arch (the Chrome of Google is not, and the AUR is not used)
 firefox                 firefox
 google-chrome-stable    chromium
+# the TotalDesktop apps (tools/desktop-apps), made with Tauri
+libwebkit2gtk-4.1-0  webkit2gtk-4.1
+libgtk-3-0           gtk3

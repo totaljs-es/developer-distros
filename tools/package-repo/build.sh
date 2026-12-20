@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GNUPGHOME="${TOTALJS_REPO_GNUPGHOME:-${HOME}/.config/totaljs/repository-signing}"
 KEY_FPR="${TOTALJS_REPO_KEY:-95454694523B8D18A376F7D5D722BA35C8427B40}"
-VERSION="${VERSION:-1.0.9}"
+VERSION="${VERSION:-1.0.10}"
 RELEASE=1
 PACKAGE=totaljs-developer-release
 DESKTOP_VERSION="${DESKTOP_VERSION:-1.0.5}"
@@ -13,10 +13,12 @@ DESKTOP_PACKAGE=totaljs-desktop
 # Where the repository will be served from. It is written into the packages, so it is the address that every installed
 # system will update from: set it to the final address before a release (the default is the one of GitHub Pages).
 BASE_URL="${BASE_URL:-https://totaljs-es.github.io/developer-distros/repo}"
+# The repository of the TotalDesktop apps (tools/desktop-apps), a site of its own: the package of the release adds it as a second source
+TOTALDESKTOP_URL="${TOTALDESKTOP_URL:-https://totaljs-es.github.io/totaldesktop-repo}"
 # Where the repository is written: a folder of this repository (build/ is not committed). WEBSITE_ROOT keeps the old way
 # of writing into the public folder of a website.
 if [ -n "${WEBSITE_ROOT:-}" ]; then OUT="${WEBSITE_ROOT}/public/repo"; else OUT="${REPO_OUT:-${ROOT}/build/site/repo}"; fi
-# The Ubuntu series and the architectures of the repository.
+# The Ubuntu series and the architectures of the repository. Packages are Architecture: all, so the same files serve every one
 SUITES="${SUITES:-resolute}"
 DEB_ARCHES="${DEB_ARCHES:-arm64 amd64}"
 ARCH_DIRS="${ARCH_DIRS:-aarch64 x86_64}"
@@ -70,6 +72,14 @@ cat > "${DEBROOT}/usr/share/totaljs-developer/totaljs-developer.sources.in" <<EO
 Types: deb
 URIs: ${BASE_URL}/ubuntu
 Suites: @SUITE@
+Components: main
+Signed-By: /usr/share/keyrings/totaljs-developer-archive-keyring.gpg
+EOF
+# The TotalDesktop apps, signed with the same key. They do not depend on the series of Ubuntu
+cat > "${DEBROOT}/usr/share/totaljs-developer/totaldesktop.sources" <<EOF
+Types: deb
+URIs: ${TOTALDESKTOP_URL}/ubuntu
+Suites: stable
 Components: main
 Signed-By: /usr/share/keyrings/totaljs-developer-archive-keyring.gpg
 EOF
@@ -136,7 +146,8 @@ Installed-Size: 20
 Homepage: https://totalvm.totaljs.es
 Description: Official Total.js Developer repository configuration
  Installs the signing key and package source used to update the Total.js
- Developer layer independently from the base Linux distribution.
+ Developer layer independently from the base Linux distribution, and the
+ source of the TotalDesktop apps.
 EOF
 cat > "${DEBBUILD}/postinst" <<'EOF'
 #!/bin/sh
@@ -146,6 +157,7 @@ if [ -n "${codename}" ]; then
   sed "s/@SUITE@/${codename}/" /usr/share/totaljs-developer/totaljs-developer.sources.in \
     > /etc/apt/sources.list.d/totaljs-developer.sources
 fi
+cp /usr/share/totaljs-developer/totaldesktop.sources /etc/apt/sources.list.d/totaldesktop.sources
 systemctl daemon-reload >/dev/null 2>&1 || true
 systemctl enable totalvm-rosetta.service >/dev/null 2>&1 || true
 /usr/local/sbin/totalvm-rosetta-setup >/dev/null 2>&1 || true
@@ -156,7 +168,7 @@ cat > "${DEBBUILD}/postrm" <<'EOF'
 #!/bin/sh
 set -e
 case "$1" in
-  remove|purge) rm -f /etc/apt/sources.list.d/totaljs-developer.sources ;;
+  remove|purge) rm -f /etc/apt/sources.list.d/totaljs-developer.sources /etc/apt/sources.list.d/totaldesktop.sources ;;
 esac
 exit 0
 EOF
@@ -309,17 +321,15 @@ EOF
 
 cat "${WORK}/Packages.extra" >> "${WORK}/Packages.stanzas"
 
-# Start each index with the shared packages and add the native apps for that architecture.
-APT_INDEXES=()
+# One index for every series and architecture: the packages are Architecture: all, so the files are the same.
+# The TotalDesktop apps are not here: they have a repository of their own (tools/desktop-apps).
 for SUITE in ${SUITES}; do
   for DEB_ARCH in ${DEB_ARCHES}; do
     INDEX="${OUT}/ubuntu/dists/${SUITE}/main/binary-${DEB_ARCH}/Packages"
     mkdir -p "$(dirname "${INDEX}")"
     cp "${WORK}/Packages.stanzas" "${INDEX}"
-    APT_INDEXES+=("${INDEX}")
   done
 done
-python3 "${ROOT}/tools/package-repo/add-desktop-apps.py" "${OUT}/ubuntu" "${APT_INDEXES[@]}"
 
 for SUITE in ${SUITES}; do
   RELEASE_DIR="${OUT}/ubuntu/dists/${SUITE}"
@@ -391,6 +401,11 @@ cat > "${ARCHROOT}/etc/pacman.d/totaljs-developer.conf" <<EOF
 [totaljs-developer]
 SigLevel = Required DatabaseRequired
 Server = ${BASE_URL}/arch/\$arch
+
+# the TotalDesktop apps, signed with the same key
+[totaldesktop]
+SigLevel = Required DatabaseRequired
+Server = ${TOTALDESKTOP_URL}/arch/\$arch
 EOF
 cat > "${ARCHROOT}/usr/local/sbin/totalvm-rosetta-setup" <<'EOF'
 #!/usr/bin/env bash

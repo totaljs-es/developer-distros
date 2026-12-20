@@ -153,6 +153,33 @@ Wallpapers: there are twelve and a different one is chosen on each start. `total
 
 The configuration of each person is in `~/.config` (`openbox`, `tint2`, `rofi`...). It is copied from `/etc/skel` when the person is created, and is yours to change.
 
+### The TotalDesktop apps
+
+The apps of [TotalDesktop](https://github.com/totaljs-es/totaljs-desktop) are not installed, but the system already has their source: install the ones that you want.
+
+```bash
+sudo apt install total-sql total-ssh      # Ubuntu
+sudo pacman -Sy total-sql total-ssh       # Arch
+```
+
+| Package | App |
+| --- | --- |
+| `total-sql` | SQL databases (PostgreSQL, MySQL, MariaDB, SQL Server, SQLite) |
+| `total-ssh` | SSH terminal |
+| `total-files` | Files, local and over SFTP |
+| `total-code` | Your Code servers in windows of their own |
+| `less-code` | Total.js flows on your computer |
+| `total-api` | Requests of your APIs |
+| `total-edit` | Text editor |
+| `total-mail` | Mail |
+| `total-images` | Make pictures smaller |
+| `total-color` | Colours and palettes |
+| `total-shot` | Screenshots |
+| `total-fetch` | A summary of your computer in the terminal |
+| `total-chat`, `total-social`, `total-invoice`, `total-launch`, `total-quit`, `total-traffic` | The rest of the catalog |
+
+They are updated with the system (`sudo apt upgrade`, `sudo pacman -Syu`). The list with the versions is at https://totaljs-es.github.io/totaldesktop-repo.
+
 ## The terminal
 
 Every terminal shows a summary of the system with the mark of Total.js. To turn it off for your user: `mkdir -p ~/.config/totalfetch && touch ~/.config/totalfetch/off`. The command `totalfetch` shows it at any time.

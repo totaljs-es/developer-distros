@@ -24,6 +24,10 @@ echo "==> install the server edition"
 useradd -m -s /bin/bash earlyuser
 pacman -S --noconfirm totaljs-developer-server
 
+echo "==> the repository of the TotalDesktop apps, written by the release package"
+grep -qx '\[totaldesktop\]' /etc/pacman.conf
+grep -q '/arch/\$arch$' /etc/pacman.d/totaldesktop-mirrorlist
+
 echo "==> the runtime"
 NODE_VERSION="$(sed -n 's/^NODE_VERSION=//p' /usr/share/totaljs-node/versions)"
 test "$(node --version)" = "${NODE_VERSION}"
@@ -95,5 +99,6 @@ pacman -Rns --noconfirm totaljs-developer-server totaljs-center totaljs-https to
 test ! -e /usr/local/bin/fnm
 test ! -e /usr/local/share/ca-certificates/totaljs-developer.crt
 if grep -q totaljs-developer /etc/pacman.conf; then echo 'pacman.conf still has the repository' >&2; exit 1; fi
+if grep -q totaldesktop /etc/pacman.conf; then echo 'pacman.conf still has the repository of the apps' >&2; exit 1; fi
 
 echo "OK arch"

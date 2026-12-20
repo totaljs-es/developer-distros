@@ -1,0 +1,301 @@
+{
+  "apps": [
+    {
+      "id": "lesscode",
+      "release": "lesscode-v0.1.5",
+      "version": "0.1.5",
+      "files": {
+        "amd64": {
+          "asset": "LessCode-0.1.5-linux-amd64.deb",
+          "sha256": "25763c12ebac095fae4509dccb37e2662624d82cf4a74a87dbfff7a81bd99027"
+        },
+        "arm64": {
+          "asset": "LessCode-0.1.5-linux-arm64.deb",
+          "sha256": "897287a75bb12be6516fd3641e9396fc80898ac45878f76b910eb5c47197f2d3"
+        }
+      },
+      "package": "less-code"
+    },
+    {
+      "id": "totalapi",
+      "release": "totalapi-v0.1.1",
+      "version": "0.1.1",
+      "files": {
+        "amd64": {
+          "asset": "TotalAPI-0.1.1-linux-amd64.deb",
+          "sha256": "0e6dfe1265acaf138f50a38b2f71f1e5e0964df67f6d8e5eda42caffdd235883"
+        },
+        "arm64": {
+          "asset": "TotalAPI-0.1.1-linux-arm64.deb",
+          "sha256": "128f63402058de2cd0190865e06524b2a4340bc00ed67ee926bb3dc5e7085977"
+        }
+      },
+      "package": "total-api"
+    },
+    {
+      "id": "totalchat",
+      "release": "totalchat-v0.1.1",
+      "version": "0.1.1",
+      "files": {
+        "amd64": {
+          "asset": "TotalChat-0.1.1-linux-amd64.deb",
+          "sha256": "c3e9a52bc06ffaea7215351a4201673d991f2b2b2efd5afcec6dc1ed4e6008ac"
+        },
+        "arm64": {
+          "asset": "TotalChat-0.1.1-linux-arm64.deb",
+          "sha256": "c754ce379163aa6150b8a0f14f427ad83014b1193d09f2067fca14f44b33537a"
+        }
+      },
+      "package": "total-chat"
+    },
+    {
+      "id": "totalcode",
+      "release": "totalcode-v0.1.4",
+      "version": "0.1.4",
+      "files": {
+        "amd64": {
+          "asset": "TotalCode-0.1.4-linux-amd64.deb",
+          "sha256": "5f3db7415a263677459908b226a880f5e8d41d6a56ece19133d131f9931acdcf"
+        },
+        "arm64": {
+          "asset": "TotalCode-0.1.4-linux-arm64.deb",
+          "sha256": "12f5afba88a4b9008514cc55a4b705f2d3ddd07f33154745d55abfca03f2f0c5"
+        }
+      },
+      "package": "total-code"
+    },
+    {
+      "id": "totalcolor",
+      "release": "totalcolor-v0.1.1",
+      "version": "0.1.1",
+      "files": {
+        "amd64": {
+          "asset": "TotalColor-0.1.1-linux-amd64.deb",
+          "sha256": "4c13ed3fe0d843f7f79798617b2be404744f8ae5408c91f4525845a6ed058b48"
+        },
+        "arm64": {
+          "asset": "TotalColor-0.1.1-linux-arm64.deb",
+          "sha256": "f1a1ce773790ee0a6f63db6b0fe0f553cc45ee7bc1aedb0cbb6bd20cc3412f73"
+        }
+      },
+      "package": "total-color"
+    },
+    {
+      "id": "totaledit",
+      "release": "totaledit-v0.1.4",
+      "version": "0.1.4",
+      "files": {
+        "amd64": {
+          "asset": "TotalEdit-0.1.4-linux-amd64.deb",
+          "sha256": "ab111dc08be258187fd3313624ee3e81a3578ab5752eca7fc3b84b6b50fdd542"
+        },
+        "arm64": {
+          "asset": "TotalEdit-0.1.4-linux-arm64.deb",
+          "sha256": "fb9415a043819abfa2a3a66f1fd1b802546ba9b501ca7c737af99f1d37824bde"
+        }
+      },
+      "package": "total-edit"
+    },
+    {
+      "id": "totalfetch",
+      "release": "totalfetch-v0.1.5",
+      "version": "0.1.5",
+      "files": {
+        "amd64": {
+          "asset": "TotalFetch-0.1.5-linux-amd64.deb",
+          "sha256": "db70c02ff72d7373eb9b33e5470101f436b7351edac7a8ccb857a3f39e19b029"
+        },
+        "arm64": {
+          "asset": "TotalFetch-0.1.5-linux-arm64.deb",
+          "sha256": "5fbcbe828344f48b41576819a073bf5c204ec4bccc7f8ef5b6f0b01010422da7"
+        }
+      },
+      "package": "total-fetch"
+    },
+    {
+      "id": "totalfiles",
+      "release": "totalfiles-v0.2.2",
+      "version": "0.2.2",
+      "files": {
+        "amd64": {
+          "asset": "TotalFiles-0.2.2-linux-amd64.deb",
+          "sha256": "4a29f7c10f15ef48fed1736f27086f16aad3f3c952f50aa4e543eaedd4365a58"
+        },
+        "arm64": {
+          "asset": "TotalFiles-0.2.2-linux-arm64.deb",
+          "sha256": "aa08143b434d2b6d0900cf1aec0e3c538411c5b9461b42e4cfbc558e9ef1b62e"
+        }
+      },
+      "package": "total-files"
+    },
+    {
+      "id": "totalimages",
+      "release": "totalimages-v0.1.3",
+      "version": "0.1.3",
+      "files": {
+        "amd64": {
+          "asset": "TotalImages-0.1.3-linux-amd64.deb",
+          "sha256": "629fc706f31e6b20eb8193eae4d7dded13edb40d19a9d74bfd7036b97b9cb763"
+        },
+        "arm64": {
+          "asset": "TotalImages-0.1.3-linux-arm64.deb",
+          "sha256": "b6f495f0fba52869ee36e2f583218f13f2bf9d8076f547d5383440306a297e42"
+        }
+      },
+      "package": "total-images"
+    },
+    {
+      "id": "totalinvoice",
+      "release": "totalinvoice-v0.1.1",
+      "version": "0.1.1",
+      "files": {
+        "amd64": {
+          "asset": "TotalInvoice-0.1.1-linux-amd64.deb",
+          "sha256": "18e6d2be0175acd20710a8c512f59aef59d188a0aa9486b4ad87b9af29fd5184"
+        },
+        "arm64": {
+          "asset": "TotalInvoice-0.1.1-linux-arm64.deb",
+          "sha256": "0ff8d0749b8b49b2e68b9f670616dbceaef232fff85a6fef6572d9c0ab3e929e"
+        }
+      },
+      "package": "total-invoice"
+    },
+    {
+      "id": "totallaunch",
+      "release": "totallaunch-v0.1.2",
+      "version": "0.1.2",
+      "files": {
+        "amd64": {
+          "asset": "TotalLaunch-0.1.2-linux-amd64.deb",
+          "sha256": "86e9cafa0ea6210c4a62c9ef9e966a87d61b494eda07f90b71d6d0929b79af07"
+        },
+        "arm64": {
+          "asset": "TotalLaunch-0.1.2-linux-arm64.deb",
+          "sha256": "fae56bbd31421ca11de1ab9093e7b57527426922f68d87b6df1b25da4e6c0121"
+        }
+      },
+      "package": "total-launch"
+    },
+    {
+      "id": "totalmail",
+      "release": "totalmail-v0.1.2",
+      "version": "0.1.2",
+      "files": {
+        "amd64": {
+          "asset": "TotalMail-0.1.2-linux-amd64.deb",
+          "sha256": "f755489d8086cef3827f9b1ec24617fb8dc28c73e2f5dc7dbe6a25a9d9f3f681"
+        },
+        "arm64": {
+          "asset": "TotalMail-0.1.2-linux-arm64.deb",
+          "sha256": "f7936142d586225a47b7e391e53835e1444b0fc2dc300058c9e879a4c262abde"
+        }
+      },
+      "package": "total-mail",
+      "epoch": 1
+    },
+    {
+      "id": "totalquit",
+      "release": "totalquit-v0.1.3",
+      "version": "0.1.3",
+      "files": {
+        "amd64": {
+          "asset": "TotalQuit-0.1.3-linux-amd64.deb",
+          "sha256": "84482df5b388739eef0f1db6fac886a72132da320e4dfed863d66b3c57df1811"
+        },
+        "arm64": {
+          "asset": "TotalQuit-0.1.3-linux-arm64.deb",
+          "sha256": "bfc6a8dd3f683792c17c653376283ae5bbd66564950cc364475db7a10d790f05"
+        }
+      },
+      "package": "total-quit"
+    },
+    {
+      "id": "totalshot",
+      "release": "totalshot-v0.1.3",
+      "version": "0.1.3",
+      "files": {
+        "amd64": {
+          "asset": "TotalShot-0.1.3-linux-amd64.deb",
+          "sha256": "782862cd4a4069b3745b3416db4d61805c5912eef35751fac61270bf6ed547cd"
+        },
+        "arm64": {
+          "asset": "TotalShot-0.1.3-linux-arm64.deb",
+          "sha256": "623faa877ea078d260f9bad4d509f562640dd4de7be4f47cf85e9e8af87f5461"
+        }
+      },
+      "package": "total-shot"
+    },
+    {
+      "id": "totalsocial",
+      "release": "totalsocial-v0.1.0",
+      "version": "0.1.0",
+      "files": {
+        "amd64": {
+          "asset": "TotalSocial-0.1.0-linux-amd64.deb",
+          "sha256": "eb4c8bae08e3230f9a104dc33f6985244074d77d58fa3382102345106d382266"
+        },
+        "arm64": {
+          "asset": "TotalSocial-0.1.0-linux-arm64.deb",
+          "sha256": "f5f94385a8151aa2fe2ad4d53b569bcda48acc9725cac221a4105d4e0013e129"
+        }
+      },
+      "package": "total-social"
+    },
+    {
+      "id": "totalsql",
+      "release": "totalsql-v0.1.4",
+      "version": "0.1.4",
+      "files": {
+        "amd64": {
+          "asset": "TotalSQL-0.1.4-linux-amd64.deb",
+          "sha256": "0f536e0027bf71460f244a2a448da597d3bb2705c1836716fa481de4d29a6085"
+        },
+        "arm64": {
+          "asset": "TotalSQL-0.1.4-linux-arm64.deb",
+          "sha256": "03b59844d83d087af47d1536b55164cc11deebe5038fee82d6eaddc29c91d1af"
+        }
+      },
+      "package": "total-sql"
+    },
+    {
+      "id": "totalssh",
+      "release": "totalssh-v0.1.1",
+      "version": "0.1.1",
+      "files": {
+        "amd64": {
+          "asset": "TotalSSH-0.1.1-linux-amd64.deb",
+          "sha256": "f5850d004e030288ce7fcc92fb5e091f21c1cbe3ef7d7c934c3031db38116d2c"
+        },
+        "arm64": {
+          "asset": "TotalSSH-0.1.1-linux-arm64.deb",
+          "sha256": "44892a8250c1ec401245681e4de5062d0fc49fed3bf8c6d711e6956099257524"
+        }
+      },
+      "package": "total-ssh"
+    },
+    {
+      "id": "totaltraffic",
+      "release": "totaltraffic-v0.1.3",
+      "version": "0.1.3",
+      "files": {
+        "amd64": {
+          "asset": "TotalTraffic-0.1.3-linux-amd64.deb",
+          "sha256": "b92be271cf3eaba2ecdb39c8e20aca942a323d7fcf91ab2a3d1f453a65d09fa3"
+        },
+        "arm64": {
+          "asset": "TotalTraffic-0.1.3-linux-arm64.deb",
+          "sha256": "9b6b63a612985242b063451eed98c1399914769bf184ff90e23c991060002d60"
+        }
+      },
+      "package": "total-traffic"
+    }
+  ],
+  "transitional": [
+    {
+      "package": "total-js-code",
+      "version": "1.0.2",
+      "depends": "total-code",
+      "description": "Total.js Code for the desktop is now TotalCode\n TotalCode (total-code) takes the place of this package: installing this version\n installs TotalCode and takes away the old app. This package can then be removed."
+    }
+  ]
+}
