@@ -34,6 +34,9 @@ install_logged() {
 }
 install_logged totaljs-developer-release totaljs-docker-source totaljs-mozilla-source totaljs-chrome-source
 rm /etc/apt/sources.list.d/totaljs-test.list   # the release package wrote the same source with its own key
+# the source of the TotalDesktop apps is signed with the real key, not the throwaway one of this test: it is there, and it goes away
+grep -qx 'Suites: stable' /etc/apt/sources.list.d/totaldesktop.sources
+rm /etc/apt/sources.list.d/totaldesktop.sources
 apt-get update -qq
 # the real installer creates the person BEFORE this layer is installed: their home exists, and the packages have to leave ~/.config theirs
 useradd -m -s /bin/bash earlyuser

@@ -37,7 +37,8 @@ echo "==> the sources: the release package and the source of Docker"
 apt-get install -y totaljs-developer-release totaljs-docker-source
 # the test source and the one of the package point to the same repository with different keys: apt refuses both at once
 rm /etc/apt/sources.list.d/totaljs-test.list
-# the source of the TotalDesktop apps (a site of its own, tools/desktop-apps): it is there, and it goes away so that the test does not need it
+# the source of the TotalDesktop apps (a site of its own, tools/desktop-apps) is signed with the real key, not the throwaway one of this test:
+# it is there, and it goes away
 grep -qx 'Suites: stable' /etc/apt/sources.list.d/totaldesktop.sources || { cat /etc/apt/sources.list.d/totaldesktop.sources >&2; exit 1; }
 rm /etc/apt/sources.list.d/totaldesktop.sources
 apt-get update -qq
