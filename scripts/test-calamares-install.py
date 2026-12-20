@@ -134,6 +134,11 @@ class InstallerTests(unittest.TestCase):
                     (root / 'etc').mkdir()
                     (root / 'tmp').mkdir()
                     (root / 'etc/pacman.conf').write_text('[options]\nArchitecture = auto\n')
+                if 'totaljs-developer-server' in args:
+                    # as systemd does in the real transaction: resolv.conf becomes a link to systemd-resolved
+                    resolver = root / 'etc/resolv.conf'
+                    resolver.unlink(missing_ok=True)
+                    resolver.symlink_to('../run/systemd/resolve/stub-resolv.conf')
 
             jobs.bootstrap(config('arch', 'arm64'), root, 'server', 'efi', recorder)
             pacstrap = next(call for call in calls if call[0] == 'pacstrap')
@@ -149,6 +154,8 @@ class InstallerTests(unittest.TestCase):
             sync = [i for i, call in enumerate(calls) if call[-3:] == ['pacman', '-Sy', '--noconfirm']]
             self.assertTrue(sync, calls)
             self.assertGreater(sync[-1], calls.index(transaction))
+            # the transaction can leave /etc/resolv.conf pointing at systemd-resolved: the sync gets a real file again
+            self.assertFalse((root / 'etc/resolv.conf').is_symlink())
             self.assertIn('SigLevel = Required DatabaseRequired', (root / 'etc/pacman.conf').read_text())
             self.assertFalse((root / 'tmp/totaljs-developer.gpg').exists())
             connection = root / 'etc/NetworkManager/system-connections/wifi.nmconnection'
