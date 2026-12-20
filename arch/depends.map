@@ -17,6 +17,7 @@ iproute2             iproute2
 procps               procps-ng
 adduser              shadow
 sudo                 sudo
+hostname             inetutils
 dnsmasq-base         dnsmasq
 systemd-resolved     systemd
 docker-ce            docker

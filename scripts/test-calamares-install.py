@@ -145,6 +145,10 @@ class InstallerTests(unittest.TestCase):
             self.assertTrue(any('archlinuxarm' in call for call in calls))
             transaction = next(call for call in calls if 'totaljs-developer-server' in call)
             self.assertIn('-Syu', transaction)
+            # after the release package, a second sync downloads the database of the TotalDesktop apps
+            sync = [i for i, call in enumerate(calls) if call[-3:] == ['pacman', '-Sy', '--noconfirm']]
+            self.assertTrue(sync, calls)
+            self.assertGreater(sync[-1], calls.index(transaction))
             self.assertIn('SigLevel = Required DatabaseRequired', (root / 'etc/pacman.conf').read_text())
             self.assertFalse((root / 'tmp/totaljs-developer.gpg').exists())
             connection = root / 'etc/NetworkManager/system-connections/wifi.nmconnection'
