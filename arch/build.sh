@@ -13,6 +13,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${ARCH_OUT:-${ROOT}/build/arch/x86_64}"
 WORK="${ROOT}/build/arch-work"
 BASE_URL="${BASE_URL:-https://totaljs-es.github.io/developer-distros/repo}"
+# the repository of the TotalDesktop apps (tools/desktop-apps), a site of its own
+TOTALDESKTOP_URL="${TOTALDESKTOP_URL:-https://totaljs-es.github.io/totaldesktop-repo}"
 KEY_FILE="${KEY_FILE:?KEY_FILE is the public key of the repository}"
 SIGN_KEY="${SIGN_KEY:-}"
 
@@ -26,6 +28,7 @@ python3 "${ROOT}/arch/mkpkg.py" --all "${WORK}"
 cp -r "${ROOT}/arch/extra/totaljs-developer-release" "${WORK}/"
 cp "${KEY_FILE}" "${WORK}/totaljs-developer-release/totaljs-developer.gpg"
 printf 'Server = %s/arch/$arch\n' "${BASE_URL}" > "${WORK}/totaljs-developer-release/totaljs-developer-mirrorlist"
+printf 'Server = %s/arch/$arch\n' "${TOTALDESKTOP_URL}" > "${WORK}/totaljs-developer-release/totaldesktop-mirrorlist"
 
 SIGN=()
 [ -z "${SIGN_KEY}" ] || SIGN=(--sign --key "${SIGN_KEY}")

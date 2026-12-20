@@ -43,15 +43,17 @@ BASE_URL=https://packages.example.org/repo tools/package-repo/build.sh
 | `BASE_URL` | `https://totaljs-es.github.io/developer-distros/repo` | The address inside the packages: where every installed system will look for updates. Set the final one before a release. |
 | `REPO_OUT` | `build/site/repo` | Where the repository is written. `WEBSITE_ROOT` writes into `public/repo` of a website, as before. |
 | `SUITES` | `resolute` | The Ubuntu series (26.04 is the one of this repository; the images of TotalVM, on 24.04, keep their own repository at totalvm.totaljs.es). The package writes the source of APT with the series of the system it is installed on. |
-| `DEB_ARCHES` | `arm64 amd64` | The architectures of the APT indexes. Each index includes the shared packages and the desktop apps built for that architecture. |
+| `DEB_ARCHES` | `arm64 amd64` | The architectures of the APT indexes. The packages are `Architecture: all`, so they are the same files. |
+| `TOTALDESKTOP_URL` | `https://totaljs-es.github.io/totaldesktop-repo` | The repository of the TotalDesktop apps, the second source that the release package writes. |
 | `ARCH_DIRS` | `aarch64 x86_64` | The directories of Pacman (`$arch` of pacman). Same files, same database and signatures. |
 | `TOTALJS_REPO_GNUPGHOME`, `TOTALJS_REPO_KEY` | the key of Total.js on this computer | What signs the repository. |
 
 The key of Total.js is never in GitHub. The workflow `package-repo` builds the repository with a throwaway key and uses it with the real APT of the runner: `apt-get update`, the install (the package writes its own source), the removal, and the series `resolute`.
 
-## Optional desktop apps
+## The TotalDesktop apps
 
-After adding the APT repository, install Code with `sudo apt install total-js-code` on amd64 or arm64. Install TotalMail with `sudo apt install total-mail` on amd64. Both are distributed as upstream release binaries.
+They are not in this repository but in one of their own, made with `tools/desktop-apps` (see its README). The release package, from 1.0.10, writes its source next to
+this one (`/etc/apt/sources.list.d/totaldesktop.sources`, and the section `[totaldesktop]` of `pacman.conf`).
 
 ## Publish it with GitHub Pages
 
@@ -66,4 +68,4 @@ Each publication is a **complete** repository, built from everything that is in 
 
 Each publication is a new commit on top of the published branch, so it moves forward and any tool can publish it, GitHub Desktop included, with no forced push. The branch keeps its history and grows with each publication: `publish-pages.sh --fresh --push` starts it again as a single commit (a forced push, which needs credentials in the terminal), because the old versions of binary files would only make the repository grow. In the settings of the repository, *Pages* serves the branch `pages` from `/`. `PAGES_CNAME` is only for a custom domain, which also needs a `CNAME` record in its DNS.
 
-An installed system with the old address (`totalvm.totaljs.es/repo`) keeps updating from it. The version 1.0.9 of `totaljs-developer-release` writes its source with the new address, so those systems move to it the first time they install that version.
+An installed system with the old address (`totalvm.totaljs.es/repo`) keeps updating from it. The version 1.0.9 of `totaljs-developer-release` (and later) writes its source with the new address, so those systems move to it the first time they install that version.

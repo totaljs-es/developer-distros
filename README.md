@@ -96,6 +96,7 @@ For package details and development instructions, see [the package guide](docs/l
 ```text
 packages/              the source of the packages
 tools/package-repo/    builds and signs the repository, and tests it in a clean Ubuntu
+tools/desktop-apps/    the repository of the TotalDesktop apps for apt and pacman
 iso/ubuntu/            the ISO and the seed images, and the tests that install and boot the system
 iso/own/               the live ISO of the Ubuntu edition, with the Calamares installer
 shared/                the artwork: wallpapers, boot splash and logos
