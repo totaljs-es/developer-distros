@@ -220,7 +220,10 @@ def bootstrap(config, root, edition, firmware, run_command=command):
                     '\n[totaljs-developer]\nSigLevel = Required DatabaseRequired\n'
                     f'Server = {repository}/arch/$arch\n')
         inside('pacman', '-Syu', '--noconfirm', 'totaljs-developer-release', 'totaljs-developer-' + edition)
-        # The release package added the source of the TotalDesktop apps: download its database too.
+        # The release package added the source of the TotalDesktop apps: download its database too. The transaction
+        # pointed /etc/resolv.conf at systemd-resolved, which does not run in the chroot: give it the live resolver
+        # again first (finalize points it at systemd-resolved for good).
+        target_file(root, 'etc/resolv.conf', Path('/etc/resolv.conf').read_text())
         inside('pacman', '-Sy', '--noconfirm')
         keyfile.unlink()
 
