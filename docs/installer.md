@@ -19,12 +19,12 @@ build the images and check live boot and graphical module loading; they do not
 automate a target installation.
 
 The published ISOs of both distros use this installer. Server and Desktop were
-installed by hand with UEFI on both distros and architectures for 1.0.0, and
-again on amd64 for 1.0.1; see the evidence of [2026-11-03](validation-2026-11-03.md)
+installed by hand with UEFI on both distros and architectures for 1.0.0 and
+again for 1.0.1; see the evidence of [2026-11-03](validation-2026-11-03.md)
 and [2026-12-21](validation-2026-12-21.md).
 
-Pending: install the 1.0.1 images on arm64, and an installation that starts
-with the BIOS on amd64 (only the live startup is checked).
+Pending: an installation that starts with the BIOS on amd64 (only the live
+startup is checked).
 
 ## Media filenames
 
