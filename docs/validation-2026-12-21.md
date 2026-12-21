@@ -12,7 +12,7 @@ Checked on all of them:
 
 - No failed units, and the login: SSH with the password of the installer, and the graphical one on Desktop.
 - Code, Flow, PostgreSQL, pgAdmin and the proxy are running, and Total.js Center, Code, Flow and pgAdmin answer over HTTPS with a certificate that the system trusts. pgAdmin needs about a minute after the first start; until then it answers 502.
-- The repository of the TotalDesktop apps is there. TotalSQL was installed with pacman on both editions of Arch, and with apt on the Desktop candidate of Ubuntu.
+- The repository of the TotalDesktop apps is there. TotalSQL was installed with pacman on Arch Server, and with apt on the Desktop candidate of Ubuntu.
 
 Found and fixed:
 
