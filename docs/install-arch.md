@@ -4,12 +4,12 @@ Choose **Desktop** for the graphical environment, or **Server** for the command 
 
 ## Download
 
-[Arch Linux Edition 1.0.0](https://github.com/totaljs-es/developer-distros/releases/tag/v1.0.0-arch)
+[Arch Linux Edition 1.0.1](https://github.com/totaljs-es/developer-distros/releases/tag/v1.0.1-arch)
 
 | Computer or virtual machine | ISO |
 | --- | --- |
-| Intel or AMD | [x86_64](https://github.com/totaljs-es/developer-distros/releases/download/v1.0.0-arch/totaljs-arch-amd64.iso) |
-| ARM64, including Apple Silicon Macs | [aarch64](https://github.com/totaljs-es/developer-distros/releases/download/v1.0.0-arch/totaljs-arch-arm64.iso) |
+| Intel or AMD | [x86_64](https://github.com/totaljs-es/developer-distros/releases/download/v1.0.1-arch/totaljs-arch-amd64.iso) |
+| ARM64, including Apple Silicon Macs | [aarch64](https://github.com/totaljs-es/developer-distros/releases/download/v1.0.1-arch/totaljs-arch-arm64.iso) |
 
 Download `SHA256SUMS` from the same release and run `sha256sum -c SHA256SUMS --ignore-missing` in the directory containing the ISO. Check that the command reports `OK` for the file you downloaded. On macOS, run `shasum -a 256` followed by the ISO filename and compare the result with the matching entry in `SHA256SUMS`.
 
