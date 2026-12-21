@@ -1,10 +1,9 @@
 # Shared Calamares installer
 
-Shared branding, a non-installing UI preview and experimental online
+Shared branding, a non-installing UI preview and online
 installation jobs. The own Ubuntu live-image builder can include the installer
-on native amd64 and arm64 builds. Ubuntu arm64 live startup, Server and Desktop installation, disk-only boot, restart and
-HTTPS services were validated locally; see [the evidence](../../docs/validation-2026-11-03.md).
-Ubuntu amd64 and Arch validation remain pending. Public release workflows are unchanged.
+on native amd64 and arm64 builds. What was installed and checked is in
+[the installation design](../../docs/installer.md).
 
 The installer is Total.js Developer on both Ubuntu and Arch, with the same
 pages, colors, official logo and the TotalVM image (Tux hugging the Total.js logo). Installation will
@@ -83,9 +82,7 @@ use credentials in a URL or use HTTP. The generated installer profile records
 
 The Arch profile and bootstrap code are present. Both Arch live recipes now
 have optional Calamares integration and pinned package recipes; their console
-installer remains the default. Native ARM live startup was validated locally;
-Arch installation to disk and x86 live startup remain pending. See [Arch packaging](../../arch/calamares/README.md).
-Source integration does not establish successful Arch installation.
+installer remains the default. See [Arch packaging](../../arch/calamares/README.md).
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/test-calamares.py

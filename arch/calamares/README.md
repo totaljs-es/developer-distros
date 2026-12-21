@@ -1,9 +1,9 @@
 # Calamares on the Arch installation media
 
-Experimental live-only packaging and integration for x86_64 and aarch64.
+Live-only packaging and integration for x86_64 and aarch64.
 The installer uses `shared/calamares` and the official shared artwork, with
-the same online Desktop/Server flow as Ubuntu. Native ARM live startup was validated locally; x86 live startup and target
-installation remain pending. See [the evidence](../../docs/validation-2026-11-03.md).
+the same online Desktop/Server flow as Ubuntu. What was installed and checked is in
+[the installation design](../../docs/installer.md).
 
 `PKGBUILD` builds upstream Calamares 3.3.14 with Qt 6.7+ and the modules used by
 our shared profile. `ckbcomp/PKGBUILD` packages the keyboard compiler from

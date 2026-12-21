@@ -191,6 +191,8 @@ def bootstrap(config, root, edition, firmware, run_command=command):
         target_file(root, 'etc/apt/apt.conf.d/90-totaljs-ca',
                     'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\n')
         inside('apt-get', 'update', '--error-on=any')
+        # debootstrap only knows the packages of the release day: bring the base up to date, security fixes included
+        inside('apt-get', 'upgrade', '--with-new-pkgs', '-y')
         sources = ['totaljs-developer-release', 'totaljs-docker-source']
         if edition == 'desktop':
             sources += ['totaljs-mozilla-source', 'totaljs-chrome-source']
