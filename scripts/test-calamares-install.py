@@ -126,6 +126,26 @@ class InstallerTests(unittest.TestCase):
             self.assertTrue(any(call[-3:] == ['systemctl', 'enable', 'lightdm.service'] for call in calls))
             self.assertFalse((root / 'etc/lightdm/lightdm.conf.d/90-totaljs-live.conf').exists())
 
+    def test_arch_downloads_are_tried_again(self):
+        def runner(failures):
+            calls = []
+
+            def run(*args):
+                calls.append(args)
+                if len(calls) <= failures:
+                    raise jobs.subprocess.CalledProcessError(1, args)
+            return calls, run
+
+        with patch.object(jobs.time, 'sleep'):
+            calls, run = runner(3)
+            jobs.pacman_retry(run, 'pacstrap', '/target', 'base')
+            self.assertEqual(calls[:2], [('pacstrap', '/target', 'base')] * 2)
+            self.assertEqual(calls[2:], [('pacstrap', '/target', 'base', '--disable-download-timeout')] * 2)
+            calls, run = runner(9)
+            with self.assertRaises(jobs.subprocess.CalledProcessError):
+                jobs.pacman_retry(run, 'pacstrap', '/target', 'base')
+            self.assertEqual(len(calls), 4)
+
     def test_arch_arm_bootstraps_native_packages_and_full_signed_transaction(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(jobs, 'repository_key', return_value=b'test-key'):
             root, calls = Path(folder), []
