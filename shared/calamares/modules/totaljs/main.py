@@ -4,7 +4,9 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -53,6 +55,19 @@ def command(args, **kwargs):
     env = dict(os.environ, DEBIAN_FRONTEND='noninteractive', LC_ALL='C',
                PATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin')
     return subprocess.run(args, check=True, env=env, **kwargs)
+
+
+def pacman_retry(run, *args):
+    """A mirror that fails or is slow must not end the installation: try again, the last times without pacman's
+    limit for slow downloads. What was already downloaded stays in the cache of the target."""
+    for attempt in range(1, 5):
+        try:
+            return run(*args, *(['--disable-download-timeout'] if attempt > 2 else []))
+        except subprocess.CalledProcessError as error:
+            if attempt == 4:
+                raise
+            print(f'{args[0]} failed with status {error.returncode} (try {attempt} of 4)', file=sys.stderr, flush=True)
+            time.sleep(attempt * 5)
 
 
 def download(url):
@@ -206,8 +221,9 @@ def bootstrap(config, root, edition, firmware, run_command=command):
     else:
         kernel = 'linux-aarch64' if arch == 'arm64' else 'linux'
         platform_packages = ['archlinuxarm-keyring'] if arch == 'arm64' else ['intel-ucode', 'amd-ucode']
-        run_command(['pacstrap', '-K', str(root), 'base', kernel, 'linux-firmware', *platform_packages,
-                     'grub', 'efibootmgr', 'sudo', 'networkmanager', 'openssh', 'python'])
+        pacman_retry(lambda *args: run_command(list(args)),
+                     'pacstrap', '-K', str(root), 'base', kernel, 'linux-firmware', *platform_packages,
+                     'grub', 'efibootmgr', 'sudo', 'networkmanager', 'openssh', 'python')
         mount_runtime(root, run_command)
         target_file(root, 'etc/resolv.conf', Path('/etc/resolv.conf').read_text())
         keyfile = root / 'tmp/totaljs-developer.gpg'
@@ -221,12 +237,12 @@ def bootstrap(config, root, edition, firmware, run_command=command):
         target_file(root, 'etc/pacman.conf', pacman.read_text() +
                     '\n[totaljs-developer]\nSigLevel = Required DatabaseRequired\n'
                     f'Server = {repository}/arch/$arch\n')
-        inside('pacman', '-Syu', '--noconfirm', 'totaljs-developer-release', 'totaljs-developer-' + edition)
+        pacman_retry(inside, 'pacman', '-Syu', '--noconfirm', 'totaljs-developer-release', 'totaljs-developer-' + edition)
         # The release package added the source of the TotalDesktop apps: download its database too. The transaction
         # pointed /etc/resolv.conf at systemd-resolved, which does not run in the chroot: give it the live resolver
         # again first (finalize points it at systemd-resolved for good).
         target_file(root, 'etc/resolv.conf', Path('/etc/resolv.conf').read_text())
-        inside('pacman', '-Sy', '--noconfirm')
+        pacman_retry(inside, 'pacman', '-Sy', '--noconfirm')
         keyfile.unlink()
 
 

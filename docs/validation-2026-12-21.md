@@ -26,10 +26,10 @@ QEMU 11.2 with HVF on a Mac with an Apple M3 (`virt` machine, UEFI, virtio disk,
 
 The four systems start from the disk without the ISO and passed the checks above, with no pending updates. TotalSQL was installed on all of them, with apt or pacman.
 
-Found, not fixed in 1.0.1:
+Found; the fixes are not in the 1.0.1 images:
 
-- The first installation of Arch Server stopped in `pacstrap`, while Desktop was installing at the same time. The same image installed correctly on the second try. The log of the failure was not kept, so its cause is not known; the installer runs `pacstrap` only once, and any failed download stops it.
-- The login window of Arch Desktop is light instead of dark: the theme that it asks for, Adwaita-dark, is in `gnome-themes-extra`, which is not installed. With that package it is dark, as on Ubuntu.
+- The first installation of Arch Server stopped in `pacstrap`, while Desktop was installing at the same time. The same image installed correctly on the second try. The log of the failure was not kept, so its cause is not known; that installer runs `pacstrap` only once, and any failed download stops it. It now tries the pacman downloads up to four times.
+- The login window of Arch Desktop is light instead of dark: the theme that it asks for, Adwaita-dark, is in `gnome-themes-extra`, which was not installed. `totaljs-openbox` 1.0.2-2 depends on it, and an installed system receives it with its next update.
 
 ## Not covered
 

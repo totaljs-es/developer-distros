@@ -72,6 +72,7 @@ lightdm-gtk-greeter     lightdm-gtk-greeter
 lxappearance            lxappearance
 papirus-icon-theme      papirus-icon-theme
 adwaita-icon-theme-full adwaita-icon-theme
+gnome-themes-extra      gnome-themes-extra
 librsvg2-common         librsvg
 shared-mime-info        shared-mime-info
 fonts-firacode          ttf-fira-code
