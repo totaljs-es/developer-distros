@@ -2,12 +2,12 @@ Origin: Total.js
 Label: Total.js Developer
 Suite: resolute
 Codename: resolute
-Date: Sun, 20 Dec 2026 20:04:31 UTC
+Date: Mon, 21 Dec 2026 06:34:54 UTC
 Architectures: arm64 amd64
 Components: main
 Description: Official Total.js Developer packages
 SHA256:
- afade5c936075cca5c6f8e82455383169148f5a288b95049e56831941f326baf 16988 main/binary-arm64/Packages
- 86b14d332cdb18d4e06597faa3b5cc50d25122db721c969b97e4bbcb7e9d55f9 5502 main/binary-arm64/Packages.gz
- afade5c936075cca5c6f8e82455383169148f5a288b95049e56831941f326baf 16988 main/binary-amd64/Packages
- 86b14d332cdb18d4e06597faa3b5cc50d25122db721c969b97e4bbcb7e9d55f9 5502 main/binary-amd64/Packages.gz
+ e143a029d233af01cc511d5c449f1978f1e23f9785d61af51e97e660c3c84476 16988 main/binary-arm64/Packages
+ 784b4a2f2ccc5f07698130b38513b4915848190c235d7d97ce4bc4bc7f1b45b6 5500 main/binary-arm64/Packages.gz
+ e143a029d233af01cc511d5c449f1978f1e23f9785d61af51e97e660c3c84476 16988 main/binary-amd64/Packages
+ 784b4a2f2ccc5f07698130b38513b4915848190c235d7d97ce4bc4bc7f1b45b6 5500 main/binary-amd64/Packages.gz
