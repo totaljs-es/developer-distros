@@ -1,10 +1,10 @@
-# Experimental own live ISO
+# Own live ISO
 
-**Status: experimental and outside the published installation path.** The workflow runs manually only; it is not a release check for the Arch ISOs or the Ubuntu ISO/seeds. The optional Calamares installer has been built locally on arm64 and validated through Server and Desktop installations, disk-only boot, restart and HTTPS services. Desktop password login was checked. amd64 installation remains pending; see [the evidence](../../docs/validation-2026-11-03.md). Distribution status remains documented in `docs/legal.md`.
+**Status: the published Ubuntu ISO.** The workflow runs manually; `release-ubuntu.yml` publishes its images. What was installed and checked is in [the installation design](../../docs/installer.md), and the distribution status in `docs/legal.md`.
 
 The graphical installer uses the [shared Calamares interface](../../shared/calamares/README.md)
 and [online installation design](../../docs/installer.md). Set `CALAMARES=1` to
-include a graphical live session and the experimental online installer. The
+include a graphical live session and the online installer. The
 default command-line build (`CALAMARES=0`) remains available.
 
 The ISO of Total.js Developer that is ours: a live image made from the packages of Ubuntu 26.04, with our identity and **no installer of Canonical** in it. It is what
@@ -30,7 +30,7 @@ The manually dispatched workflow `.github/workflows/iso-own.yml` has an installe
 | Where | State |
 | --- | --- |
 | `os-release`, `issue` | Ours (`ID=totaljs-developer`, `ID_LIKE="ubuntu debian"`). Only in the live image, which is rebuilt from scratch on every build (it is never updated, so nothing puts the old identity back); `VERSION_CODENAME` and `UBUNTU_CODENAME` stay, because tools such as the Docker source read them. The installed system is bootstrapped from the packages of Ubuntu as they are, and keeps the `os-release` of Ubuntu (it is Ubuntu with the Total.js layer). |
-| The installer | Optional Calamares, with shared Total.js branding and online installation jobs. Ubuntu arm64 UI, Server and Desktop installation validated locally; amd64 pending. |
+| The installer | Optional Calamares, with shared Total.js branding and online installation jobs. Server and Desktop installed on amd64 and arm64. |
 | GRUB, the boot splash, the wallpapers | Ours (`grub.cfg`, `shared/plymouth`, `shared/wallpapers`). |
 | The packages of Ubuntu | Redistributed as they are, from the archive of Ubuntu. |
 

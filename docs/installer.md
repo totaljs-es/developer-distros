@@ -13,15 +13,18 @@ must not inherit the live desktop, live account or installer.
 
 Implemented in source: shared branding and preview, edition selection,
 online bootstrap/finalization jobs, and an opt-in own Ubuntu graphical live
-build on native amd64/arm64. The manual `iso-own` workflow builds both and
-checks live boot and graphical module loading; it does not automate a target
-installation. Ubuntu arm64 was built locally and both Server and Desktop installations, disk-only boot, restart and HTTPS services were verified; see [the evidence](validation-2026-11-03.md).
+build on native amd64/arm64, and the same for both Arch live builders (see
+[the Arch build instructions](../arch/calamares/README.md)). The workflows
+build the images and check live boot and graphical module loading; they do not
+automate a target installation.
 
-Pending: validate Ubuntu amd64 installation and the same outcomes on Arch.
-Optional Calamares integration and pinned framework package recipes are now
-present for both Arch live builders; native ARM live startup was validated locally; x86 startup and target
-installation on both architectures remain pending. See [the Arch build instructions](../arch/calamares/README.md).
-The current Ubuntu seeds and Arch console installer remain the usable paths.
+The published ISOs of both distros use this installer. Server and Desktop were
+installed by hand with UEFI on both distros and architectures for 1.0.0, and
+again on amd64 for 1.0.1; see the evidence of [2026-11-03](validation-2026-11-03.md)
+and [2026-12-21](validation-2026-12-21.md).
+
+Pending: install the 1.0.1 images on arm64, and an installation that starts
+with the BIOS on amd64 (only the live startup is checked).
 
 ## Media filenames
 
@@ -117,6 +120,6 @@ disabled in this first profile. These are explicit current implementation limits
 
 Calamares changes the installer interface; it does not settle redistribution
 rights. The recorded Canonical approval state in [legal.md](legal.md) remains
-applicable. The own-image prototype is not cleared for public distribution.
-Do not remove that restriction or enable a public release as part of the UI
-integration. Keep the TotalVM variant separate from public release assets.
+applicable to the remastered ISO of the official installer, which is not
+published. The own live image is published since the decision of 2026-11-09
+recorded there. Keep the TotalVM variant separate from public release assets.
