@@ -91,7 +91,8 @@ def render(repo, output, base, architecture, edition, calamares_data='/usr/share
     if mode == 'installer':
         assets.update({
             'desktop.jpg': repo / 'docs/images/desktop.jpg',
-            'server.jpg': repo / 'docs/images/server.jpg',
+            # the console of each distro shows its own name
+            'server.jpg': repo / ('docs/images/server-arch.jpg' if base == 'arch' else 'docs/images/server.jpg'),
         })
     # Validate before creating anything. Never merge into system configuration.
     if output.exists():

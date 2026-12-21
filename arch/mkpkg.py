@@ -138,9 +138,9 @@ def make(package_dir, out_dir, table):
         install.append('_postinst_arch() {\n%s\n}' % extra.rstrip('\n'))
     if scripts['postinst'] is not None or extra is not None:
         run = '( _postinst configure "%s" ); ' if scripts['postinst'] is not None else ''
-        run_arch = '( _postinst_arch ); ' if extra is not None else ''
-        install.append('post_install() { %s%s}' % (run % '' if run else '', run_arch))
-        install.append('post_upgrade() { %s%s}' % (run % '$2' if run else '', run_arch))
+        run_arch = '( _postinst_arch configure "%s" ); ' if extra is not None else ''
+        install.append('post_install() { %s%s}' % (run % '' if run else '', run_arch % '' if run_arch else ''))
+        install.append('post_upgrade() { %s%s}' % (run % '$2' if run else '', run_arch % '$2' if run_arch else ''))
     if scripts['prerm'] is not None:
         install.append('pre_remove() { ( _prerm remove ); }')
     if scripts['postrm'] is not None:

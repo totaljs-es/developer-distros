@@ -1,3 +1,9 @@
 #!/bin/sh
 # Arch: the SSH server is not enabled by its package (the one of Ubuntu is)
 systemctl enable sshd.service >/dev/null 2>&1 || true
+
+# Nor is fail2ban. Only the first time ($2 is the version before the upgrade), so that a later upgrade respects who turned it off.
+if [ -z "$2" ] || [ "$(vercmp "$2" 1.0.0-3)" -lt 0 ]; then
+    systemctl enable fail2ban.service >/dev/null 2>&1 || true
+    [ ! -d /run/systemd/system ] || systemctl start fail2ban.service >/dev/null 2>&1 || true
+fi
