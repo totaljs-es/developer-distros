@@ -57,6 +57,16 @@ def command(args, **kwargs):
     return subprocess.run(args, check=True, env=env, **kwargs)
 
 
+def warn(text):
+    # the log of the installer (session.log); outside Calamares, as in the tests, the standard error
+    try:
+        from libcalamares.utils import warning
+    except ImportError:
+        print(text, file=sys.stderr, flush=True)
+    else:
+        warning(text)
+
+
 def pacman_retry(run, *args):
     """A mirror that fails or is slow must not end the installation: try again, the last times without pacman's
     limit for slow downloads. What was already downloaded stays in the cache of the target."""
@@ -66,7 +76,7 @@ def pacman_retry(run, *args):
         except subprocess.CalledProcessError as error:
             if attempt == 4:
                 raise
-            print(f'{args[0]} failed with status {error.returncode} (try {attempt} of 4)', file=sys.stderr, flush=True)
+            warn(f'{args[0]} failed with status {error.returncode} (try {attempt} of 4)')
             time.sleep(attempt * 5)
 
 

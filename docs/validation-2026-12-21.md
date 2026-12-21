@@ -28,7 +28,7 @@ The four systems start from the disk without the ISO and passed the checks above
 
 Found; the fixes are not in the 1.0.1 images:
 
-- The first installation of Arch Server stopped in `pacstrap`, while Desktop was installing at the same time. The same image installed correctly on the second try. The log of the failure was not kept, so its cause is not known; that installer runs `pacstrap` only once, and any failed download stops it. It now tries the pacman downloads up to four times.
+- The first installation of Arch Server stopped in `pacstrap`, while Desktop was installing at the same time. The same image installed correctly on the second try. The log of the failure was not kept, so its cause is not known; that installer runs `pacstrap` only once, and any failed download stops it. It now tries the pacman downloads up to four times and writes each failure in its log. Checked on arm64 with that module in the live system and a mirror that refused the first four packages: two tries failed, the third one finished the installation, and the system started from the disk.
 - The login window of Arch Desktop is light instead of dark: the theme that it asks for, Adwaita-dark, is in `gnome-themes-extra`, which was not installed. `totaljs-openbox` 1.0.2-2 depends on it, and an installed system receives it with its next update.
 
 ## Not covered
