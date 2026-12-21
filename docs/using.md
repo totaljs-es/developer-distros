@@ -192,9 +192,19 @@ The names `*.totaljs.developer` are answered by the computer itself, so another 
 192.168.1.50  totaljs.developer code.totaljs.developer flow.totaljs.developer pgadmin.totaljs.developer my-project.totaljs.developer
 ```
 
-The file is `/etc/hosts` on Linux and macOS, and `C:\Windows\System32\drivers\etc\hosts` on Windows. The proxy listens on the port 80 of the computer.
+The file is `/etc/hosts` on Linux and macOS, and `C:\Windows\System32\drivers\etc\hosts` on Windows. The proxy listens on the ports 80 and 443 of the computer.
 
-The firewall `ufw` is installed and **not enabled**. To enable it keeping SSH and the web open: `sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw enable`.
+The firewall `ufw` is installed and **not enabled**. To enable it keeping SSH and the web open:
+
+```bash
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow from 172.16.0.0/12 to any port 8010 proto tcp
+sudo ufw enable
+```
+
+The rule of the port 8010 lets the proxy, which runs in Docker, reach Total.js Center. Without it `totaljs.developer` does not answer.
 
 ## Update
 

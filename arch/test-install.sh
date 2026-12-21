@@ -53,6 +53,10 @@ for c in git curl jq tmux psql sqlite3 git-lfs gh rg fd fzf bat http nvim hostna
 test "$(sysctl -n fs.inotify.max_user_watches 2>/dev/null || echo 524288)" -ge 8192
 grep -q '^fs.inotify.max_user_watches = 524288$' /etc/sysctl.d/90-totaljs-developer.conf
 
+echo "==> fail2ban watches SSH"
+test -e /etc/systemd/system/multi-user.target.wants/fail2ban.service
+fail2ban-client -d | grep -F "['start', 'sshd']" >/dev/null
+
 echo "==> Docker and the services"
 docker --version
 docker compose version
